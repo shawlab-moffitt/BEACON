@@ -33,16 +33,17 @@ beacon_download <- function(key, destdir = beacon_cache_dir(), overwrite = FALSE
   if (!dir.exists(destdir)) dir.create(destdir, recursive = TRUE, showWarnings = FALSE)
   dest <- file.path(destdir, key)
   
-  if (!overwrite && file.exists(dest)) return(dest)
+  # a saved copy is used only if it is still the file that Zenodo lists
+  md5_expected <- tolower(sub("^md5:", "", hit$checksum[1]))
+  check <- verify_md5 && !is.na(md5_expected) && nzchar(md5_expected)
+  is_right <- function() identical(tolower(digest::digest(file = dest, algo = "md5")), md5_expected)
+  if (!overwrite && file.exists(dest) && (!check || is_right())) return(dest)
   
   httr2::request(hit$url[1]) |> httr2::req_perform(path = dest)
   
-  if (verify_md5 && nzchar(hit$checksum[1])) {
-    md5_expected <- sub("^md5:", "", hit$checksum[1])
-    md5_actual <- digest::digest(file = dest, algo = "md5")
-    if (!identical(tolower(md5_actual), tolower(md5_expected))) {
-      stop("MD5 mismatch for ", key)
-    }
+  if (check && !is_right()) {
+    unlink(dest)
+    stop("MD5 mismatch for ", key)
   }
   
   dest

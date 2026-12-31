@@ -1,0 +1,9 @@
+Correction of survival events in GSE48075, GSE48276 and GSE70691
+
+In the previous version (15650271), the overall survival event (OS) of these three studies was the wrong way round: 1 marked patients who were alive at last follow-up and 0 marked deaths. The disease-specific event (DSS) of GSE48075 and GSE48276 was reversed in the same way. Survival times were correct.
+
+This version swaps 0 and 1 in those columns in seven files: the full clinical file of each study and four of the split versions (GSE48075 MIBC node-negative and node-positive, GSE48276 MIBC node-negative, GSE70691 MIBC node-negative). Nothing else in the files has changed.
+
+Overall survival events, before and after: GSE48075, 28 and 45 of 73 patients; GSE48276, 39 and 34 of 73; GSE70691, 4 and 23 of 27.
+
+Analyses that used OS or DSS from these studies should be repeated. Users of the BEACON R package should clear saved files first: unlink(rappdirs::user_cache_dir("BEACON"), recursive = TRUE)

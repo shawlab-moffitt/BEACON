@@ -1,0 +1,8 @@
+"file","patients_with_survival","OS_events_before","OS_events_after","DSS_events_before","DSS_events_after","DSS_death_without_death_before","DSS_death_without_death_after","md5_before","md5_after"
+"GSE48075_Meta_20240515.txt",73,28,45,38,35,10,0,"0230e4701a864e86adc6f36bd71b9690","bd8bac2ca5b217c61144b76e82c21583"
+"GSE48075_DisTypeMIBC_NodalNo_MetNo_SampSourceunknown_Clinical.txt",42,21,21,27,15,6,0,"c3393d6e9efc9824d337a4c9f293491b","62ad1df478a5e789c81913dd773e0120"
+"GSE48075_DisTypeMIBC_NodalYes_MetNo_SampSourceunknown_Clinical.txt",20,5,15,9,11,4,0,"f464da12032244c397c8a0943f586ccc","6e7bc21438a31d09fb3c4346d49d4e49"
+"GSE48276_Meta_20240515.txt",73,39,34,48,25,9,0,"2f021249942dcc0d2c20e58413e7999e","77e4cbb82209a729b9711c4428580a70"
+"GSE48276_DisTypeMIBC_NodalNo_MetNo_SampSourceTURBT_Clinical.txt",29,21,8,24,5,3,0,"23256e62e6dcab2c34d53ff5a9e52ab8","7293c21dddab40bbcac4fb38f1011cba"
+"GSE70691_Meta_20240515.txt",27,4,23,,,0,0,"0fb266cdd319b6566f014d386bd35215","724e7f27a2962508080668766c3bb8f7"
+"GSE70691_DisTypeMIBC_NodalNo_MetNo_SampSourceunknown_Clinical.txt",27,4,23,,,0,0,"7b0a2a954b335983033ebf7b36802fc2","af9455990a03690d4a4f21ec61742232"

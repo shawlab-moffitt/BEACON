@@ -1,0 +1,2 @@
+# keep the Windows line ends of these files, so that their MD5 stays the same
+corrections/**/*.txt -text
